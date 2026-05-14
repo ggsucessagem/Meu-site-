@@ -161,6 +161,10 @@
             cursor: pointer;
             transition: all 0.3s ease;
             margin-top: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
         .btn-primary:hover {
@@ -174,28 +178,6 @@
             font-size: 0.75em;
             color: #666;
             margin-top: 12px;
-        }
-
-        /* Success Message */
-        .success-message {
-            display: none;
-            text-align: center;
-            padding: 40px 20px;
-        }
-
-        .success-message .check-icon {
-            font-size: 4em;
-            margin-bottom: 15px;
-        }
-
-        .success-message h3 {
-            color: #00ff88;
-            font-size: 1.5em;
-            margin-bottom: 10px;
-        }
-
-        .success-message p {
-            color: #cccccc;
         }
 
         /* Section Titles */
@@ -529,10 +511,10 @@
             <p>⚠️ Depender só de Instagram ou não ter site profissional está te fazendo perder clientes todos os dias.</p>
         </div>
 
-        <!-- Formulário -->
+        <!-- Formulário 1 -->
         <div class="form-card" id="formCard">
             <h3>📥 Quero um site que vende</h3>
-            <p class="form-subtitle">Preencha os dados e receba uma consultoria gratuita</p>
+            <p class="form-subtitle">Preencha os dados e fale comigo agora no WhatsApp</p>
 
             <form id="leadForm">
                 <div class="input-group">
@@ -544,7 +526,7 @@
                     <input type="email" id="email" name="email" placeholder="seu@email.com" required>
                 </div>
                 <div class="input-group">
-                    <label for="whatsapp">WhatsApp</label>
+                    <label for="whatsapp">Seu WhatsApp</label>
                     <input type="tel" id="whatsapp" name="whatsapp" placeholder="(11) 99999-9999" required>
                 </div>
                 <div class="input-group">
@@ -553,18 +535,11 @@
                 </div>
 
                 <button type="submit" class="btn-primary">
-                    📲 QUERO MEU SITE PROFISSIONAL
+                    💬 FALAR AGORA NO WHATSAPP
                 </button>
             </form>
 
-            <p class="privacy-text">🔒 Dados 100% seguros. Entraremos em contato pelo WhatsApp.</p>
-        </div>
-
-        <!-- Mensagem de Sucesso -->
-        <div class="success-message" id="successMessage">
-            <div class="check-icon">✅</div>
-            <h3>Recebemos seu contato!</h3>
-            <p>Vamos te chamar no WhatsApp em instantes para entender seu negócio. 📲</p>
+            <p class="privacy-text">🔒 Dados seguros. Você será direcionado para o WhatsApp.</p>
         </div>
 
         <!-- 1. Quem Confia (Nichos) -->
@@ -755,10 +730,10 @@
             <p style="color: #cccccc; font-weight: 400; font-size: 0.9em; margin-top: 5px;">Trabalho com poucos projetos por vez para garantir qualidade. Garanta o seu lugar.</p>
         </div>
 
-        <!-- Segundo formulário (fundo da página) -->
+        <!-- Formulário 2 (Fundo) -->
         <div class="form-card" id="formCard2">
             <h3>🚀 Pronto para ter seu site profissional?</h3>
-            <p class="form-subtitle">Preencha e receba uma consultoria gratuita no WhatsApp</p>
+            <p class="form-subtitle">Preencha e fale comigo agora no WhatsApp</p>
 
             <form id="leadForm2">
                 <div class="input-group">
@@ -770,7 +745,7 @@
                     <input type="email" id="email2" name="email2" placeholder="seu@email.com" required>
                 </div>
                 <div class="input-group">
-                    <label for="whatsapp2">WhatsApp</label>
+                    <label for="whatsapp2">Seu WhatsApp</label>
                     <input type="tel" id="whatsapp2" name="whatsapp2" placeholder="(11) 99999-9999" required>
                 </div>
                 <div class="input-group">
@@ -779,18 +754,11 @@
                 </div>
 
                 <button type="submit" class="btn-primary">
-                    📲 QUERO COMEÇAR AGORA
+                    💬 FALAR AGORA NO WHATSAPP
                 </button>
             </form>
 
-            <p class="privacy-text">🔒 Dados 100% seguros. Entraremos em contato pelo WhatsApp.</p>
-        </div>
-
-        <!-- Mensagem de Sucesso 2 -->
-        <div class="success-message" id="successMessage2">
-            <div class="check-icon">✅</div>
-            <h3>Recebemos seu contato!</h3>
-            <p>Vamos te chamar no WhatsApp em instantes para entender seu negócio. 📲</p>
+            <p class="privacy-text">🔒 Dados seguros. Você será direcionado para o WhatsApp.</p>
         </div>
 
         <!-- 8. Footer -->
@@ -808,6 +776,9 @@
     </div>
 
     <script>
+        // Configuração do WhatsApp
+        const WHATSAPP_NUMBER = "5521998912513"; // Seu número: 21 99891-2513
+
         // Função para o FAQ
         function toggleFaq(element) {
             const faqItem = element.parentElement;
@@ -833,50 +804,48 @@
             resultDiv.innerHTML = `⚠️ Você está perdendo aproximadamente <strong>R$ ${perdaMensal.toLocaleString('pt-BR')} por mês</strong> e <strong>R$ ${perdaAnual.toLocaleString('pt-BR')} por ano</strong> sem um site profissional.`;
         }
 
+        // Função para abrir WhatsApp
+        function abrirWhatsApp(nome, email, whatsapp, profissao) {
+            const mensagem = `👋 Olá! Quero um site profissional.%0A%0A📝 *Nome:* ${encodeURIComponent(nome)}%0A📧 *E-mail:* ${encodeURIComponent(email)}%0A📱 *WhatsApp:* ${encodeURIComponent(whatsapp)}%0A👩‍💼 *Profissão:* ${encodeURIComponent(profissao)}%0A%0A Aguardo seu retorno! 🚀`;
+            
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${mensagem}`;
+            window.open(url, '_blank');
+        }
+
         // Formulário 1
         const form1 = document.getElementById('leadForm');
-        const formCard1 = document.getElementById('formCard');
-        const success1 = document.getElementById('successMessage');
-
         form1.addEventListener('submit', function(e) {
             e.preventDefault();
-            const name = document.getElementById('name').value;
+            
+            const nome = document.getElementById('name').value;
             const email = document.getElementById('email').value;
             const whatsapp = document.getElementById('whatsapp').value;
-            const profession = document.getElementById('profession').value;
+            const profissao = document.getElementById('profession').value;
 
-            if (!name || !email || !whatsapp || !profession) {
-                alert('Preencha todos os campos.');
+            if (!nome || !email || !whatsapp || !profissao) {
+                alert('Preencha todos os campos para continuar.');
                 return;
             }
 
-            console.log('Lead capturado:', { name, email, whatsapp, profession });
-            formCard1.style.display = 'none';
-            success1.style.display = 'block';
-            success1.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            abrirWhatsApp(nome, email, whatsapp, profissao);
         });
 
         // Formulário 2
         const form2 = document.getElementById('leadForm2');
-        const formCard2 = document.getElementById('formCard2');
-        const success2 = document.getElementById('successMessage2');
-
         form2.addEventListener('submit', function(e) {
             e.preventDefault();
-            const name = document.getElementById('name2').value;
+            
+            const nome = document.getElementById('name2').value;
             const email = document.getElementById('email2').value;
             const whatsapp = document.getElementById('whatsapp2').value;
-            const profession = document.getElementById('profession2').value;
+            const profissao = document.getElementById('profession2').value;
 
-            if (!name || !email || !whatsapp || !profession) {
-                alert('Preencha todos os campos.');
+            if (!nome || !email || !whatsapp || !profissao) {
+                alert('Preencha todos os campos para continuar.');
                 return;
             }
 
-            console.log('Lead capturado:', { name, email, whatsapp, profession });
-            formCard2.style.display = 'none';
-            success2.style.display = 'block';
-            success2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            abrirWhatsApp(nome, email, whatsapp, profissao);
         });
     </script>
 
