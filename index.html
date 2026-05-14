@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crio Site — Sites profissionais que aumentam suas vendas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f0f1a 100%);
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 20px 20px;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo .crio { color: #ffffff; }
+        .logo .site { color: #00ff88; }
+
+        .header .tagline {
+            color: #aaaaaa;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            color: #00ff88;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .hero h1 .highlight { color: #00ff88; }
+
+        .hero .subtitle {
+            font-size: 1.1em;
+            color: #cccccc;
+            margin-bottom: 10px;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Problem Box */
+        .problem-box {
+            background: rgba(255, 100, 100, 0.08);
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .problem-box p {
+            color: #ff8888;
+            font-weight: 600;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: #151525;
+            border: 1px solid #2a2a3a;
+            border-radius: 16px;
+            padding: 30px 25px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-card h3 {
+            text-align: center;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+            color: #00ff88;
+        }
+
+        .form-card .form-subtitle {
+            text-align: center;
+            font-size: 0.9em;
+            color: #aaaaaa;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: #cccccc;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: #0a0a15;
+            border: 1px solid #2a2a3a;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: #00ff88;
+            color: #0a0a15;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 5px;
+        }
+
+        .btn-primary:hover {
+            background: #00e67a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.3);
+        }
+
+        .privacy-text {
+            text-align: center;
+            font-size: 0.75em;
+            color: #666;
+            margin-top: 12px;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-message .check-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .success-message h3 {
+            color: #00ff88;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: #cccccc;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: 700;
+            margin: 35px 0 20px;
+            color: #ffffff;
+        }
+
+        /* 1. Quem Confia (Nichos) */
+        .niche-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .niche-tag {
+            background: #151525;
+            border: 1px solid #2a2a3a;
+            border-radius: 25px;
+            padding: 8px 14px;
+            font-size: 0.85em;
+            color: #cccccc;
+            white-space: nowrap;
+        }
+
+        /* 2. Antes e Depois */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 20px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            padding: 12px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .comparison-table th.before {
+            background: rgba(255, 100, 100, 0.2);
+            color: #ff8888;
+        }
+
+        .comparison-table th.after {
+            background: rgba(0, 255, 136, 0.15);
+            color: #00ff88;
+        }
+
+        .comparison-table td {
+            padding: 10px 12px;
+            text-align: center;
+            background: #151525;
+            border-bottom: 1px solid #1e1e30;
+            font-size: 0.9em;
+        }
+
+        .comparison-table td:first-child {
+            text-align: left;
+            color: #aaaaaa;
+            font-weight: 600;
+        }
+
+        /* 3. Calculadora */
+        .calculator-box {
+            background: #151525;
+            border: 1px solid #2a2a3a;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .calculator-box h4 {
+            margin-bottom: 5px;
+            color: #ffffff;
+        }
+
+        .calculator-box .calc-subtitle {
+            color: #aaaaaa;
+            font-size: 0.85em;
+            margin-bottom: 20px;
+        }
+
+        .calc-input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .calc-input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #cccccc;
+        }
+
+        .calc-input-group input {
+            width: 100%;
+            padding: 12px;
+            background: #0a0a15;
+            border: 1px solid #2a2a3a;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 1em;
+        }
+
+        .btn-calc {
+            width: 100%;
+            padding: 14px;
+            background: #00ff88;
+            color: #0a0a15;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-calc:hover {
+            background: #00e67a;
+        }
+
+        .calc-result {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255, 100, 100, 0.1);
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            border-radius: 10px;
+            font-weight: 700;
+            color: #ff8888;
+        }
+
+        /* 4. Como Funciona */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 10px 0 20px;
+        }
+
+        .step-card {
+            background: #151525;
+            border: 1px solid #1e1e30;
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .step-number {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2em;
+            color: #00ff88;
+        }
+
+        .step-content h4 {
+            color: #ffffff;
+            margin-bottom: 3px;
+        }
+
+        .step-content p {
+            color: #aaaaaa;
+            font-size: 0.9em;
+        }
+
+        /* 5. Garantia */
+        .guarantee-box {
+            background: #151525;
+            border: 1px solid #00ff88;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .guarantee-box h4 {
+            color: #00ff88;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .guarantee-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .guarantee-list li {
+            background: rgba(0, 255, 136, 0.05);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            color: #cccccc;
+        }
+
+        /* 6. FAQ */
+        .faq-item {
+            background: #151525;
+            border: 1px solid #1e1e30;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 16px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ffffff;
+        }
+
+        .faq-question .arrow {
+            color: #00ff88;
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 20px;
+            color: #aaaaaa;
+            font-size: 0.9em;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+            padding: 0 20px 16px;
+        }
+
+        .faq-item.open .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* 7. Urgência */
+        .urgency-box {
+            background: rgba(255, 200, 0, 0.08);
+            border: 1px solid #FFD700;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .urgency-box p {
+            color: #FFD700;
+            font-weight: 600;
+            font-size: 1em;
+        }
+
+        /* 8. Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: #555;
+            font-size: 0.8em;
+            border-top: 1px solid #1e1e30;
+            margin-top: 10px;
+        }
+
+        .footer-trust {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .footer-trust span {
+            color: #aaaaaa;
+            font-size: 0.85em;
+        }
+
+        .footer-trust .trust-highlight {
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.6em; }
+            .form-card { padding: 20px 15px; }
+            .niche-tag { font-size: 0.75em; padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <span class="crio">CRIO</span><span class="site">SITE</span>
+            </div>
+            <p class="tagline">Sites profissionais que aumentam suas vendas</p>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-badge">🚀 METODOLOGIA EXCLUSIVA</div>
+            <h1>Seu negócio merece um site que <span class="highlight">realmente traz clientes</span></h1>
+            <p class="subtitle">Descubra o sistema de criação de sites que já ajudou mais de 50 profissionais a vender mais.</p>
+        </div>
+
+        <!-- Problema -->
+        <div class="problem-box">
+            <p>⚠️ Depender só de Instagram ou não ter site profissional está te fazendo perder clientes todos os dias.</p>
+        </div>
+
+        <!-- Formulário -->
+        <div class="form-card" id="formCard">
+            <h3>📥 Quero um site que vende</h3>
+            <p class="form-subtitle">Preencha os dados e receba uma consultoria gratuita</p>
+
+            <form id="leadForm">
+                <div class="input-group">
+                    <label for="name">Nome</label>
+                    <input type="text" id="name" name="name" placeholder="Seu nome completo" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="whatsapp">WhatsApp</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="(11) 99999-9999" required>
+                </div>
+                <div class="input-group">
+                    <label for="profession">Sua profissão / ramo</label>
+                    <input type="text" id="profession" name="profession" placeholder="Ex: Advogado, Nutricionista, Loja..." required>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    📲 QUERO MEU SITE PROFISSIONAL
+                </button>
+            </form>
+
+            <p class="privacy-text">🔒 Dados 100% seguros. Entraremos em contato pelo WhatsApp.</p>
+        </div>
+
+        <!-- Mensagem de Sucesso -->
+        <div class="success-message" id="successMessage">
+            <div class="check-icon">✅</div>
+            <h3>Recebemos seu contato!</h3>
+            <p>Vamos te chamar no WhatsApp em instantes para entender seu negócio. 📲</p>
+        </div>
+
+        <!-- 1. Quem Confia (Nichos) -->
+        <h2 class="section-title">🎯 Atendo todas as profissões</h2>
+        <div class="niche-grid">
+            <span class="niche-tag">⚖️ Advogados</span>
+            <span class="niche-tag">🩺 Médicos</span>
+            <span class="niche-tag">🦷 Dentistas</span>
+            <span class="niche-tag">🧠 Psicólogos</span>
+            <span class="niche-tag">🥗 Nutricionistas</span>
+            <span class="niche-tag">💪 Personal Trainers</span>
+            <span class="niche-tag">💆 Esteticistas</span>
+            <span class="niche-tag">💇 Salões de Beleza</span>
+            <span class="niche-tag">✂️ Barbeiros</span>
+            <span class="niche-tag">🏠 Corretores</span>
+            <span class="niche-tag">📊 Contadores</span>
+            <span class="niche-tag">🐾 Pet Shops</span>
+            <span class="niche-tag">🐕 Veterinários</span>
+            <span class="niche-tag">🏋️ Academias</span>
+            <span class="niche-tag">🍔 Restaurantes</span>
+            <span class="niche-tag">🛍️ Lojas</span>
+            <span class="niche-tag">🏢 Empresas</span>
+            <span class="niche-tag">👨‍💼 Autônomos</span>
+        </div>
+
+        <!-- 2. Antes e Depois -->
+        <h2 class="section-title">📊 A transformação que um site traz</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th class="before">❌ Sem Site</th>
+                    <th class="after">✅ Com Site</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Presença online</td>
+                    <td>Depende só de redes sociais</td>
+                    <td>Site próprio + redes integradas</td>
+                </tr>
+                <tr>
+                    <td>Credibilidade</td>
+                    <td>Cliente desconfia</td>
+                    <td>Passa autoridade e profissionalismo</td>
+                </tr>
+                <tr>
+                    <td>Google</td>
+                    <td>Invisível nas buscas</td>
+                    <td>Aparece para quem procura</td>
+                </tr>
+                <tr>
+                    <td>Vendas</td>
+                    <td>Perde oportunidades</td>
+                    <td>Site trabalhando 24h por dia</td>
+                </tr>
+                <tr>
+                    <td>Contato</td>
+                    <td>Cliente não sabe como falar</td>
+                    <td>WhatsApp integrado direto</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 3. Calculadora -->
+        <div class="calculator-box">
+            <h4>🧮 Calculadora de Oportunidades Perdidas</h4>
+            <p class="calc-subtitle">Descubra quanto dinheiro você está perdendo sem um site profissional</p>
+
+            <div class="calc-input-group">
+                <label for="clientsLost">Clientes perdidos por mês (estimativa):</label>
+                <input type="number" id="clientsLost" placeholder="Ex: 5" min="0">
+            </div>
+            <div class="calc-input-group">
+                <label for="ticketValue">Valor médio do seu serviço (R$):</label>
+                <input type="number" id="ticketValue" placeholder="Ex: 300" min="0">
+            </div>
+
+            <button class="btn-calc" onclick="calcularPerda()">📊 CALCULAR PERDA</button>
+
+            <div class="calc-result" id="calcResult"></div>
+        </div>
+
+        <!-- 4. Como Funciona -->
+        <h2 class="section-title">⚙️ Como funciona</h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Briefing</h4>
+                    <p>Você me conta sobre seu negócio, suas necessidades e o que espera do site.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Criação</h4>
+                    <p>Desenvolvo seu site sob medida, com design exclusivo e foco em conversão.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Revisão</h4>
+                    <p>Você aprova o design e pode pedir até 3 alterações para deixar tudo perfeito.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Publicação</h4>
+                    <p>Seu site entra no ar, rápido, otimizado e pronto para gerar clientes.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Garantia / Diferenciais -->
+        <div class="guarantee-box">
+            <h4>🔒 Compromisso Crio Site</h4>
+            <ul class="guarantee-list">
+                <li>🎨 Design exclusivo</li>
+                <li>📱 100% Responsivo</li>
+                <li>💬 WhatsApp integrado</li>
+                <li>⚡ Carregamento rápido</li>
+                <li>🔍 SEO amigável</li>
+                <li>☁️ Hospedagem inclusa</li>
+                <li>🛠️ Suporte dedicado</li>
+                <li>✏️ Edições inclusas</li>
+            </ul>
+        </div>
+
+        <!-- 6. FAQ -->
+        <h2 class="section-title">❓ Dúvidas comuns</h2>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                "Será que eu realmente preciso de um site?"
+                <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+                Se você quer ser encontrado no Google, passar credibilidade e ter uma máquina de vendas funcionando 24h por dia, sim. Redes sociais são importantes, mas o site é sua base profissional.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                "Já tenho Instagram, isso não resolve?"
+                <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+                O Instagram é uma vitrine, mas o site é sua loja própria. Quando alguém pesquisa seu nome no Google, um site profissional passa muito mais confiança do que apenas um perfil.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                "Quanto tempo leva para ficar pronto?"
+                <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+                O prazo médio é de 5 a 7 dias úteis, dependendo da complexidade. Sites mais simples podem ficar prontos em até 3 dias.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                "E se eu não souber mexer no site depois?"
+                <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+                Você não precisa se preocupar. Ofereço suporte e posso fazer as atualizações para você. O site é entregue pronto para uso, e qualquer dúvida é só me chamar.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                "Você faz site para qualquer profissão?"
+                <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+                Sim! Já criei sites para mais de 18 categorias diferentes: advogados, médicos, lojas, restaurantes, academias e muito mais. O design é sempre adaptado ao seu nicho.
+            </div>
+        </div>
+
+        <!-- 7. Urgência -->
+        <div class="urgency-box">
+            <p>⏳ Agenda de criação com vagas limitadas este mês.</p>
+            <p style="color: #cccccc; font-weight: 400; font-size: 0.9em; margin-top: 5px;">Trabalho com poucos projetos por vez para garantir qualidade. Garanta o seu lugar.</p>
+        </div>
+
+        <!-- Segundo formulário (fundo da página) -->
+        <div class="form-card" id="formCard2">
+            <h3>🚀 Pronto para ter seu site profissional?</h3>
+            <p class="form-subtitle">Preencha e receba uma consultoria gratuita no WhatsApp</p>
+
+            <form id="leadForm2">
+                <div class="input-group">
+                    <label for="name2">Nome</label>
+                    <input type="text" id="name2" name="name2" placeholder="Seu nome completo" required>
+                </div>
+                <div class="input-group">
+                    <label for="email2">E-mail</label>
+                    <input type="email" id="email2" name="email2" placeholder="seu@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="whatsapp2">WhatsApp</label>
+                    <input type="tel" id="whatsapp2" name="whatsapp2" placeholder="(11) 99999-9999" required>
+                </div>
+                <div class="input-group">
+                    <label for="profession2">Sua profissão / ramo</label>
+                    <input type="text" id="profession2" name="profession2" placeholder="Ex: Advogado, Nutricionista, Loja..." required>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    📲 QUERO COMEÇAR AGORA
+                </button>
+            </form>
+
+            <p class="privacy-text">🔒 Dados 100% seguros. Entraremos em contato pelo WhatsApp.</p>
+        </div>
+
+        <!-- Mensagem de Sucesso 2 -->
+        <div class="success-message" id="successMessage2">
+            <div class="check-icon">✅</div>
+            <h3>Recebemos seu contato!</h3>
+            <p>Vamos te chamar no WhatsApp em instantes para entender seu negócio. 📲</p>
+        </div>
+
+        <!-- 8. Footer -->
+        <div class="footer">
+            <div class="footer-trust">
+                <span>✔️ <span class="trust-highlight">50+</span> sites criados</span>
+                <span>⭐ <span class="trust-highlight">4.9</span> avaliação</span>
+                <span>💬 <span class="trust-highlight">100%</span> satisfação</span>
+                <span>🔒 Dados seguros</span>
+            </div>
+            <p style="margin-top: 10px;">© 2024 Crio Site — Sites profissionais que aumentam suas vendas</p>
+            <p style="margin-top: 3px;">Design • Velocidade • Conversão • Credibilidade</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Função para o FAQ
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('open');
+        }
+
+        // Função da calculadora
+        function calcularPerda() {
+            const clientsLost = parseInt(document.getElementById('clientsLost').value) || 0;
+            const ticketValue = parseInt(document.getElementById('ticketValue').value) || 0;
+            const resultDiv = document.getElementById('calcResult');
+
+            if (clientsLost <= 0 || ticketValue <= 0) {
+                resultDiv.style.display = 'block';
+                resultDiv.textContent = 'Preencha os dois campos com valores válidos para calcular.';
+                return;
+            }
+
+            const perdaMensal = clientsLost * ticketValue;
+            const perdaAnual = perdaMensal * 12;
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `⚠️ Você está perdendo aproximadamente <strong>R$ ${perdaMensal.toLocaleString('pt-BR')} por mês</strong> e <strong>R$ ${perdaAnual.toLocaleString('pt-BR')} por ano</strong> sem um site profissional.`;
+        }
+
+        // Formulário 1
+        const form1 = document.getElementById('leadForm');
+        const formCard1 = document.getElementById('formCard');
+        const success1 = document.getElementById('successMessage');
+
+        form1.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+            const profession = document.getElementById('profession').value;
+
+            if (!name || !email || !whatsapp || !profession) {
+                alert('Preencha todos os campos.');
+                return;
+            }
+
+            console.log('Lead capturado:', { name, email, whatsapp, profession });
+            formCard1.style.display = 'none';
+            success1.style.display = 'block';
+            success1.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Formulário 2
+        const form2 = document.getElementById('leadForm2');
+        const formCard2 = document.getElementById('formCard2');
+        const success2 = document.getElementById('successMessage2');
+
+        form2.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name2').value;
+            const email = document.getElementById('email2').value;
+            const whatsapp = document.getElementById('whatsapp2').value;
+            const profession = document.getElementById('profession2').value;
+
+            if (!name || !email || !whatsapp || !profession) {
+                alert('Preencha todos os campos.');
+                return;
+            }
+
+            console.log('Lead capturado:', { name, email, whatsapp, profession });
+            formCard2.style.display = 'none';
+            success2.style.display = 'block';
+            success2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    </script>
+
+</body>
+</html>
